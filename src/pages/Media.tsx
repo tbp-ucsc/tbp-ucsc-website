@@ -1,0 +1,53 @@
+import PageHero from '../components/PageHero'
+import GalleryGrid from '../components/GalleryGrid'
+import { galleryItems, videoArchive } from '../data/gallery'
+
+export default function Media() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Media"
+        title="Photos & video archive"
+        subtitle="Moments from our talks, workshops, socials, and outreach events."
+      />
+
+      {/* Photo gallery */}
+      <section className="section">
+        <div className="container">
+          <h2 className="center">Photo gallery</h2>
+          <GalleryGrid items={galleryItems} />
+        </div>
+      </section>
+
+      {/* Video archive */}
+      <section className="section section-alt">
+        <div className="container">
+          <h2 className="center">Video archive</h2>
+          <div className="video-grid">
+            {videoArchive.map((v) => (
+              <div key={v.title} className="video-card">
+                {v.embedUrl ? (
+                  <div className="video-embed">
+                    <iframe
+                      title={v.title}
+                      src={v.embedUrl}
+                      loading="lazy"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <div className="video-placeholder" aria-hidden="true">
+                    <span>▶</span>
+                  </div>
+                )}
+                <h3>{v.title}</h3>
+                {v.note && <p className="muted">{v.note}</p>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="Tau Beta Pi emblem">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5a3a1f"/>
+      <stop offset="1" stop-color="#3d2817"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="48" fill="url(#g)"/>
+  <circle cx="50" cy="50" r="48" fill="none" stroke="#c69214" stroke-width="3"/>
+  <circle cx="50" cy="50" r="40" fill="none" stroke="#c69214" stroke-width="1" opacity="0.6"/>
+  <text x="50" y="60" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="700" fill="#f4e9d6" letter-spacing="1">ΤΒΠ</text>
+  <text x="50" y="78" text-anchor="middle" font-family="Georgia, serif" font-size="8" fill="#c69214" letter-spacing="2">1885</text>
+</svg>
