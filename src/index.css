@@ -1,25 +1,28 @@
 /* ============================================================
    Tau Beta Pi — CA Alpha Delta (UCSC) chapter site
-   Palette: TBP seal brown + drab gold, UCSC blue accent
+   Palette: UCSC / Baskin Engineering navy + gold
+   (matched to tbp.soe.ucsc.edu — blue #00458c, gold #f1b521)
    ============================================================ */
 
 :root {
-  --brown-900: #2b1c0f;
-  --brown-800: #3d2817;
-  --brown-700: #4f3620;
-  --gold: #c69214;
-  --gold-soft: #e2c98a;
-  --ucsc-blue: #003c6c;
-  --cream: #faf7f1;
-  --cream-2: #f2ece1;
-  --ink: #26201a;
-  --muted: #6d6357;
-  --line: #e6ddce;
+  --blue: #00458c;       /* primary UCSC blue */
+  --blue-800: #003a75;
+  --blue-900: #00305e;   /* deep navy — gradients, footer */
+  --blue-1000: #002247;  /* darkest navy */
+  --gold: #f1b521;       /* UCSC gold accent */
+  --gold-soft: #f8d67e;
+  --gold-dark: #d99f10;
+  --cream: #ffffff;      /* page background */
+  --cream-2: #f2f0e4;    /* beige alt sections & nav hover */
+  --ink: #1b2a3a;        /* body text — deep navy-gray */
+  --muted: #5c6b7a;
+  --line: #dbe2ea;
+  --line-warm: #e4e0cf;
   --white: #ffffff;
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow-sm: 0 1px 3px rgba(43, 28, 15, 0.08), 0 1px 2px rgba(43, 28, 15, 0.06);
-  --shadow-md: 0 10px 30px rgba(43, 28, 15, 0.10);
+  --shadow-sm: 0 1px 3px rgba(0, 48, 94, 0.10), 0 1px 2px rgba(0, 48, 94, 0.06);
+  --shadow-md: 0 10px 30px rgba(0, 48, 94, 0.14);
   --maxw: 1120px;
   --font-serif: 'Georgia', 'Times New Roman', serif;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -49,7 +52,7 @@ h2,
 h3 {
   font-family: var(--font-serif);
   line-height: 1.15;
-  color: var(--brown-900);
+  color: var(--blue-900);
   margin: 0 0 0.5em;
 }
 
@@ -68,7 +71,7 @@ p {
 }
 
 a {
-  color: var(--ucsc-blue);
+  color: var(--blue);
   text-decoration: none;
 }
 a:hover {
@@ -109,7 +112,7 @@ img {
   letter-spacing: 0.14em;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--gold);
+  color: var(--gold-dark);
   margin: 0 0 0.6rem;
 }
 .eyebrow.center {
@@ -138,19 +141,19 @@ img {
 }
 .btn-primary {
   background: var(--gold);
-  color: var(--brown-900);
+  color: var(--blue-1000);
   box-shadow: var(--shadow-sm);
 }
 .btn-primary:hover {
-  background: #d7a42a;
+  background: var(--gold-dark);
 }
 .btn-ghost {
   border-color: currentColor;
-  color: var(--brown-800);
+  color: var(--blue);
   background: transparent;
 }
 .btn-ghost:hover {
-  background: rgba(198, 146, 20, 0.1);
+  background: rgba(0, 69, 140, 0.08);
 }
 
 /* ---------- Header / Nav ---------- */
@@ -158,7 +161,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 247, 241, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: saturate(180%) blur(10px);
   border-bottom: 1px solid var(--line);
 }
@@ -175,7 +178,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  color: var(--brown-900);
+  color: var(--blue-900);
 }
 .brand:hover {
   text-decoration: none;
@@ -192,7 +195,7 @@ img {
 .brand-text strong {
   font-family: var(--font-serif);
   font-size: 1.15rem;
-  color: var(--brown-900);
+  color: var(--blue-900);
 }
 .brand-sub {
   font-size: 0.72rem;
@@ -206,7 +209,7 @@ img {
   gap: 0.35rem;
 }
 .nav-links a {
-  color: var(--brown-800);
+  color: var(--blue-800);
   font-weight: 600;
   font-size: 0.94rem;
   padding: 0.5rem 0.85rem;
@@ -218,8 +221,8 @@ img {
   background: var(--cream-2);
 }
 .nav-links a.active {
-  color: var(--brown-900);
-  background: rgba(198, 146, 20, 0.18);
+  color: #fff;
+  background: var(--blue);
 }
 .nav-toggle {
   display: none;
@@ -233,16 +236,17 @@ img {
 .nav-toggle span {
   width: 24px;
   height: 2.5px;
-  background: var(--brown-800);
+  background: var(--blue-800);
   border-radius: 2px;
 }
 
 /* ---------- Hero ---------- */
 .hero {
-  background: radial-gradient(1200px 500px at 80% -10%, #5a3a1f 0%, transparent 60%),
-    linear-gradient(160deg, var(--brown-800) 0%, var(--brown-900) 100%);
-  color: #f4ece0;
+  background: radial-gradient(1200px 500px at 80% -10%, #0a5ba3 0%, transparent 60%),
+    linear-gradient(160deg, var(--blue-800) 0%, var(--blue-1000) 100%);
+  color: #eaf1f8;
   padding: clamp(3rem, 8vw, 6rem) 0;
+  border-bottom: 4px solid var(--gold);
 }
 .hero-inner {
   display: grid;
@@ -254,11 +258,11 @@ img {
   color: #fff;
 }
 .hero .eyebrow {
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 .hero .lead {
   font-size: 1.12rem;
-  color: #e7dccb;
+  color: #d5e2f0;
   max-width: 40ch;
 }
 .hero-actions {
@@ -268,10 +272,10 @@ img {
   margin-top: 1.6rem;
 }
 .hero .btn-ghost {
-  color: #f4ece0;
+  color: #eaf1f8;
 }
 .hero .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
 }
 .hero-emblem {
   text-align: center;
@@ -294,28 +298,29 @@ img {
 }
 .section-alt {
   background: var(--cream-2);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
+  border-top: 1px solid var(--line-warm);
+  border-bottom: 1px solid var(--line-warm);
 }
 .section p {
-  color: #40382e;
+  color: #33414f;
 }
 
 /* ---------- Page hero (interior) ---------- */
 .page-hero {
-  background: linear-gradient(160deg, var(--brown-800), var(--brown-900));
-  color: #f4ece0;
+  background: linear-gradient(160deg, var(--blue-800), var(--blue-1000));
+  color: #eaf1f8;
   padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(2rem, 5vw, 3rem);
+  border-bottom: 4px solid var(--gold);
 }
 .page-hero h1 {
   color: #fff;
   margin-bottom: 0.4rem;
 }
 .page-hero .eyebrow {
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 .page-hero-sub {
-  color: #e7dccb;
+  color: #d5e2f0;
   font-size: 1.08rem;
   max-width: 60ch;
   margin: 0;
@@ -331,6 +336,7 @@ img {
 .stat-card {
   background: var(--white);
   border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
   border-radius: var(--radius);
   padding: 1.6rem 1.2rem;
   text-align: center;
@@ -341,7 +347,7 @@ img {
   font-family: var(--font-serif);
   font-size: clamp(1.6rem, 3vw, 2.1rem);
   font-weight: 700;
-  color: var(--gold);
+  color: var(--blue);
 }
 .stat-label {
   display: block;
@@ -366,11 +372,11 @@ img {
   box-shadow: var(--shadow-sm);
 }
 .benefit-card h3 {
-  color: var(--brown-800);
+  color: var(--blue);
 }
 .benefit-card p {
   margin: 0;
-  color: #4a4136;
+  color: #3c4a58;
 }
 
 /* ---------- Gallery ---------- */
@@ -394,7 +400,7 @@ img {
 .gallery-placeholder {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--cream-2), #e8dfd0);
+  background: linear-gradient(135deg, #eef1f6, #dfe6ef);
   color: var(--muted);
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -409,8 +415,8 @@ img {
 
 /* ---------- CTA ---------- */
 .cta {
-  background: linear-gradient(120deg, var(--ucsc-blue), #002647);
-  color: #fff;
+  background: linear-gradient(120deg, var(--gold), var(--gold-dark));
+  color: var(--blue-1000);
   padding: clamp(2.5rem, 6vw, 3.5rem) 0;
 }
 .cta-inner {
@@ -421,13 +427,20 @@ img {
   flex-wrap: wrap;
 }
 .cta h2 {
-  color: #fff;
+  color: var(--blue-1000);
   margin-bottom: 0.3rem;
 }
 .cta p {
-  color: #d4e3f0;
+  color: #3a3413;
   margin: 0;
   max-width: 52ch;
+}
+.cta .btn-primary {
+  background: var(--blue);
+  color: #fff;
+}
+.cta .btn-primary:hover {
+  background: var(--blue-900);
 }
 
 /* ---------- Partnerships ---------- */
@@ -446,11 +459,11 @@ img {
   text-align: center;
 }
 .partner-card h3 {
-  color: var(--brown-800);
+  color: var(--blue);
 }
 .partner-card p {
   margin: 0;
-  color: #4a4136;
+  color: #3c4a58;
 }
 
 /* ---------- Join steps ---------- */
@@ -475,8 +488,8 @@ img {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--brown-900);
+  background: var(--blue);
+  color: #fff;
   font-weight: 700;
   font-family: var(--font-serif);
 }
@@ -510,8 +523,8 @@ img {
 .officer-avatar {
   display: grid;
   place-items: center;
-  background: linear-gradient(150deg, var(--brown-700), var(--brown-900));
-  color: var(--gold-soft);
+  background: linear-gradient(150deg, var(--blue), var(--blue-1000));
+  color: #fff;
   font-family: var(--font-serif);
   font-size: 1.5rem;
   font-weight: 700;
@@ -519,9 +532,10 @@ img {
 }
 .officer-card h3 {
   margin: 0.2rem 0;
+  color: var(--blue-900);
 }
 .officer-role {
-  color: var(--gold);
+  color: var(--gold-dark);
   font-weight: 700;
   margin: 0 0 0.2rem;
 }
@@ -543,7 +557,7 @@ img {
   border-bottom: 2px solid var(--gold);
   display: inline-block;
   padding-bottom: 0.2rem;
-  color: var(--brown-800);
+  color: var(--blue);
 }
 .past-list {
   list-style: none;
@@ -598,9 +612,10 @@ img {
 }
 .event-card h3 {
   margin: 0.6rem 0 0.4rem;
+  color: var(--blue-900);
 }
 .event-card p {
-  color: #4a4136;
+  color: #3c4a58;
 }
 .event-tag {
   display: inline-block;
@@ -614,17 +629,17 @@ img {
   background: var(--muted);
 }
 .tag-industry-talk {
-  background: var(--ucsc-blue);
+  background: var(--blue);
 }
 .tag-workshop {
   background: var(--gold);
-  color: var(--brown-900);
+  color: var(--blue-1000);
 }
 .tag-nest {
   background: #2e7d5b;
 }
 .tag-social {
-  background: #9c4a2f;
+  background: #4f6f92;
 }
 .event-cadence {
   margin: 0.75rem 0 0;
@@ -668,12 +683,12 @@ img {
   border-color: var(--gold);
 }
 .resource-card h3 {
-  color: var(--ucsc-blue);
+  color: var(--blue);
   margin-bottom: 0.4rem;
 }
 .resource-card p {
   margin: 0;
-  color: #4a4136;
+  color: #3c4a58;
   font-size: 0.94rem;
 }
 
@@ -705,18 +720,19 @@ img {
 .video-placeholder {
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--brown-800), var(--brown-900));
+  background: linear-gradient(135deg, var(--blue-800), var(--blue-1000));
   color: var(--gold-soft);
   font-size: 2rem;
 }
 .video-card h3 {
   margin: 0.9rem 0 0.2rem;
+  color: var(--blue-900);
 }
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--brown-900);
-  color: #d9cdb9;
+  background: var(--blue-1000);
+  color: #c3d3e4;
   padding: 2.75rem 0 1.5rem;
 }
 .footer-inner {
@@ -745,7 +761,7 @@ img {
 .footer-brand p {
   margin: 0.25rem 0 0;
   font-size: 0.9rem;
-  color: #b7a889;
+  color: #9db4cc;
 }
 .footer-links,
 .footer-contact {
@@ -755,20 +771,20 @@ img {
 }
 .footer-links a,
 .footer-contact a {
-  color: #d9cdb9;
+  color: #c3d3e4;
   font-size: 0.94rem;
 }
 .footer-links a:hover,
 .footer-contact a:hover {
-  color: var(--gold-soft);
+  color: var(--gold);
 }
 .footer-bottom {
   max-width: var(--maxw);
   margin: 1.75rem auto 0;
   padding: 1.25rem 1.5rem 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
   font-size: 0.82rem;
-  color: #a3957a;
+  color: #8ba4bd;
   text-align: center;
 }
 
