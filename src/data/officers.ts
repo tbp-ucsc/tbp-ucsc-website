@@ -9,7 +9,7 @@ export interface Officer {
   photo?: string
 }
 
-export const currentYear = '2025–2026'
+export const currentYear = '2026–2027'
 
 export const officers: Officer[] = [
   { name: 'TBD', role: 'President', major: 'Computer Engineering', email: 'tbp-ucsc@ucsc.edu' },
@@ -28,16 +28,7 @@ export interface PastBoard {
 
 export const pastBoards: PastBoard[] = [
   {
-    year: '2024–2025',
-    members: [
-      { name: 'TBD', role: 'President' },
-      { name: 'TBD', role: 'Vice President' },
-      { name: 'TBD', role: 'Treasurer' },
-      { name: 'TBD', role: 'Secretary' },
-    ],
-  },
-  {
-    year: '2023–2024',
+    year: '2025–2026',
     members: [
       { name: 'TBD', role: 'President' },
       { name: 'TBD', role: 'Vice President' },
