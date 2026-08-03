@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero'
 import { officers, pastBoards, currentYear, type Officer } from '../data/officers'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 function initials(name: string) {
   const parts = name.trim().split(/\s+/)
@@ -30,6 +31,7 @@ function OfficerCard({ o }: { o: Officer }) {
 }
 
 export default function About() {
+  useDocumentTitle('About & Partnerships')
   return (
     <>
       <PageHero

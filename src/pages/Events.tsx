@@ -1,7 +1,9 @@
 import PageHero from '../components/PageHero'
 import { regularEvents, googleCalendarEmbedUrl } from '../data/events'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Events() {
+  useDocumentTitle('Events')
   return (
     <>
       <PageHero

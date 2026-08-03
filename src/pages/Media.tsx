@@ -1,8 +1,10 @@
 import PageHero from '../components/PageHero'
 import GalleryGrid from '../components/GalleryGrid'
 import { galleryItems, videoArchive } from '../data/gallery'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Media() {
+  useDocumentTitle('Media')
   return (
     <>
       <PageHero

@@ -77,6 +77,11 @@ a {
 a:hover {
   text-decoration: underline;
 }
+/* Inline links inside body copy must be distinguishable without color
+   (WCAG 1.4.1). Buttons opt out. */
+p a:not(.btn) {
+  text-decoration: underline;
+}
 
 img {
   max-width: 100%;

@@ -2,8 +2,10 @@ import { Link } from 'react-router-dom'
 import GalleryGrid from '../components/GalleryGrid'
 import { nationalStats, benefits } from '../data/stats'
 import { galleryItems } from '../data/gallery'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Home() {
+  useDocumentTitle(null)
   return (
     <>
       {/* Hero */}

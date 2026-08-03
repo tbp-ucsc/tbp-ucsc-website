@@ -1,7 +1,9 @@
 import PageHero from '../components/PageHero'
 import { resourceSections } from '../data/resources'
+import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Resources() {
+  useDocumentTitle('Resources')
   return (
     <>
       <PageHero

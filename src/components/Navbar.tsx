@@ -34,7 +34,7 @@ export default function Navbar() {
           <span />
         </button>
 
-        <nav className={`nav-links ${open ? 'is-open' : ''}`}>
+        <nav aria-label="Primary" className={`nav-links ${open ? 'is-open' : ''}`}>
           {links.map((l) => (
             <NavLink
               key={l.to}

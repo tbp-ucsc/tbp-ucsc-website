@@ -12,7 +12,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav className="footer-links">
+        <nav aria-label="Footer" className="footer-links">
           <Link to="/">Home</Link>
           <Link to="/about">About &amp; Partnerships</Link>
           <Link to="/events">Events</Link>
