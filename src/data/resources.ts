@@ -1,5 +1,7 @@
-// Curated links pulled from the Tau Beta Pi National website and UCSC. Grouped
-// into sections so the Resources page can render tidy cards.
+// Curated links pulled from the Tau Beta Pi National website (tbp.org) and UCSC.
+// Every href below was verified to resolve (HTTP 200) as of Aug 2026 — update
+// them if the national site reorganizes. Grouped into sections so the Resources
+// page can render tidy cards.
 export interface ResourceLink {
   label: string
   href: string
@@ -14,18 +16,23 @@ export interface ResourceSection {
 
 export const resourceSections: ResourceSection[] = [
   {
-    heading: 'Scholarships & Fellowships',
+    heading: 'Scholarships, Awards & Financial Support',
     blurb: 'National financial support for TBP members at every stage of study.',
     links: [
       {
-        label: 'TBP Scholarships',
-        href: 'https://www.tbp.org/memb/ScholarshipInfo.cfm',
-        description: 'Roughly 250 awards of $2,000 for a member’s senior year of engineering study.',
+        label: 'Scholarships',
+        href: 'https://www.tbp.org/scholarships.cfm',
+        description: '$2,000 awards ($1,000 for a partial year) for a member’s senior year of engineering study.',
       },
       {
-        label: 'TBP Fellowships',
-        href: 'https://www.tbp.org/memb/FellowshipInfo.cfm',
-        description: 'Up to 32 fellowships of $10,000 for a year of graduate study in any engineering discipline.',
+        label: 'Fellowships',
+        href: 'https://www.tbp.org/fellowships.cfm',
+        description: '$10,000 fellowships for a year of graduate study in any engineering discipline.',
+      },
+      {
+        label: 'Loans & Grants',
+        href: 'https://www.tbp.org/loans-and-grants.cfm',
+        description: 'Emergency and educational loan and grant programs available to members.',
       },
     ],
   },
@@ -35,17 +42,17 @@ export const resourceSections: ResourceSection[] = [
     links: [
       {
         label: 'Engineering Futures',
-        href: 'https://www.tbp.org/prodev/efdesc.cfm',
+        href: 'https://www.tbp.org/engineering-futures.cfm',
         description: 'Free professional-skills sessions on people management, teamwork, and communication.',
       },
       {
-        label: 'TBP Career Center',
-        href: 'https://www.tbp.org/off/careerCenter.cfm',
-        description: 'Job board, career assistance, and hiring connections for members and alumni.',
+        label: 'Career Assistance',
+        href: 'https://www.tbp.org/career-assistance.cfm',
+        description: 'Job board, career resources, and hiring connections for members and alumni.',
       },
       {
-        label: 'Member Discounts',
-        href: 'https://www.tbp.org/memb/discounts.cfm',
+        label: 'Member Benefits & Discounts',
+        href: 'https://www.tbp.org/member-benefits.cfm',
         description: 'Exclusive discounts on computers, FE/PE test prep, travel, hotels, and home mortgages.',
       },
     ],
@@ -61,13 +68,13 @@ export const resourceSections: ResourceSection[] = [
       },
       {
         label: 'The Bent (magazine)',
-        href: 'https://www.tbp.org/pubs/theBent.cfm',
+        href: 'https://www.tbp.org/bent.cfm',
         description: 'The association’s flagship publication, including chapter news and features.',
       },
       {
-        label: 'Find a Collegiate Chapter',
-        href: 'https://www.tbp.org/off/chapterList.cfm',
-        description: 'Directory of all 250+ collegiate chapters across the United States.',
+        label: 'Collegiate Chapters',
+        href: 'https://www.tbp.org/collegiate-chapters.cfm',
+        description: 'Directory of all 250 collegiate chapters across the United States.',
       },
     ],
   },
