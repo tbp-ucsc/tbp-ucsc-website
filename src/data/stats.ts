@@ -6,9 +6,9 @@ export interface Stat {
 
 export const nationalStats: Stat[] = [
   { value: '654,198', label: 'Total members initiated since 1885' },
-  { value: '250+', label: 'Collegiate chapters nationwide' },
-  { value: '$10,000', label: 'Graduate fellowships, up to 32 awarded yearly' },
-  { value: '~250', label: '$2,000 scholarships awarded each year' },
+  { value: '250', label: 'Collegiate chapters nationwide' },
+  { value: '$810,000', label: 'Scholarship money awarded every year' },
+  { value: '16', label: 'Districts across the country' },
 ]
 
 // Chapter benefits highlighted on the Home page.
@@ -21,7 +21,7 @@ export const benefits: Benefit[] = [
   {
     title: 'Scholarships & Fellowships',
     description:
-      'Up to 32 fellowships of $10,000 for graduate study and roughly 250 scholarships of $2,000 for your senior year — awarded by the national association each year.',
+      'The association awards about $810,000 in scholarships each year — $2,000 for a full year of study — plus graduate fellowships of up to $10,000 for members continuing on.',
   },
   {
     title: 'Career Assistance',

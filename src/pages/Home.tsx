@@ -70,7 +70,15 @@ export default function Home() {
             ))}
           </div>
           <p className="center muted">
-            Tau Beta Pi has more than 250 collegiate chapters spanning every region of the country.
+            Tau Beta Pi spans 250 collegiate chapters across 16 districts nationwide. Explore the{' '}
+            <a href="https://www.tbp.org/districts.cfm" target="_blank" rel="noreferrer">
+              district map
+            </a>{' '}
+            or browse initiated members in{' '}
+            <a href="https://bents.tbp.org/" target="_blank" rel="noreferrer">
+              The Bent database
+            </a>
+            .
           </p>
         </div>
       </section>
