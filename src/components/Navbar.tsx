@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
+import ThemeToggle from './ThemeToggle'
 
 const links = [
   { to: '/', label: 'Home', end: true },
@@ -22,6 +23,8 @@ export default function Navbar() {
             <span className="brand-sub">CA Alpha Delta&nbsp;·&nbsp;UC Santa Cruz</span>
           </span>
         </NavLink>
+
+        <ThemeToggle />
 
         <button
           className="nav-toggle"

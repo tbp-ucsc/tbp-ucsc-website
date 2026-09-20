@@ -8,25 +8,34 @@ function initials(name: string) {
   return (parts[0][0] + (parts[parts.length - 1][0] ?? '')).toUpperCase()
 }
 
-function OfficerCard({ o }: { o: Officer }) {
+function OfficerRow({ o }: { o: Officer }) {
   return (
-    <div className="officer-card">
+    <li>
       {o.photo ? (
-        <img className="officer-photo" src={`${import.meta.env.BASE_URL}${o.photo}`} alt={o.name} />
+        <img className="roster-photo" src={`${import.meta.env.BASE_URL}${o.photo}`} alt={o.name} />
       ) : (
-        <div className="officer-avatar" aria-hidden="true">
+        <span className="roster-avatar" aria-hidden="true">
           {initials(o.name)}
-        </div>
+        </span>
       )}
-      <h3>{o.name}</h3>
-      <p className="officer-role">{o.role}</p>
-      {o.major && <p className="officer-major">{o.major}</p>}
-      {o.email && (
-        <a className="officer-email" href={`mailto:${o.email}`}>
-          {o.email}
-        </a>
-      )}
-    </div>
+      <span>
+        <span className="roster-name">{o.name}</span>
+        <br />
+        <span className="roster-role">{o.role}</span>
+        {o.major && (
+          <>
+            <br />
+            <span className="roster-major">{o.major}</span>
+          </>
+        )}
+        {o.email && (
+          <>
+            <br />
+            <a href={`mailto:${o.email}`}>{o.email}</a>
+          </>
+        )}
+      </span>
+    </li>
   )
 }
 
@@ -35,93 +44,85 @@ export default function About() {
   return (
     <>
       <PageHero
-        eyebrow="About & Partnerships"
-        title="The CA Alpha Delta Chapter"
+        title="About & Partnerships"
         subtitle="Who we are, what we do, and how to become a member."
       />
 
-      {/* About TBP at UCSC */}
+      {/* About the chapter */}
       <section className="section">
         <div className="container narrow">
           <h2>About us</h2>
           <p>
-            We assist the University of California, Santa Cruz, School of Engineering academic
-            community by promoting excitement, fostering cooperation, and communicating an
-            understanding of the principles associated with proper engineering practices. We do this
-            through hosting industry talks, professional-development workshops, alumni socials with
-            other universities, the NEST project, and fellowship programs.
+            We’re the UC Santa Cruz chapter of Tau Beta Pi, and we work alongside the Baskin School
+            of Engineering to promote excitement about engineering, foster cooperation, and share a
+            solid understanding of good engineering practice. In practice that means we host industry
+            talks, run professional-development workshops, put on alumni socials with other
+            universities, take part in the NEST outreach project, and point members toward fellowship
+            programs.
+          </p>
+          <p>
+            Our chapter — California Alpha Delta — was installed on March 8, 2008.
           </p>
         </div>
       </section>
 
       {/* Partnerships / Industry Connects */}
       <section className="section section-alt">
-        <div className="container">
-          <h2 className="center">Partnerships &amp; Industry Connects</h2>
-          <p className="center narrow-block">
+        <div className="container narrow">
+          <h2>Partnerships &amp; Industry Connects</h2>
+          <p>
             Our Industry Connects program brings engineers and recruiters to campus and links Baskin
-            students with the companies that hire them. Interested in partnering with our chapter —
-            hosting a talk, sponsoring an event, or recruiting our members?
+            students with the companies that hire them. If your company would like to work with us,
+            here are a few ways to get involved:
           </p>
-          <div className="partner-grid">
-            <div className="partner-card">
-              <h3>Host a Talk</h3>
-              <p>Share your team’s work and career paths with a room of high-achieving engineers.</p>
-            </div>
-            <div className="partner-card">
-              <h3>Sponsor an Event</h3>
-              <p>Support workshops, socials, and our NEST outreach while building brand awareness.</p>
-            </div>
-            <div className="partner-card">
-              <h3>Recruit Members</h3>
-              <p>Connect with students recognized among the very top of their engineering class.</p>
-            </div>
-          </div>
-          <p className="center">
-            <a className="btn btn-primary" href="mailto:tbp-ucsc@ucsc.edu?subject=TBP%20UCSC%20Partnership">
-              Partner with us
-            </a>
+          <ul className="bullet-list">
+            <li>
+              <strong>Host a talk.</strong> Share your team’s work and career paths with a room of
+              high-achieving engineers.
+            </li>
+            <li>
+              <strong>Sponsor an event.</strong> Support workshops, socials, and our NEST outreach
+              while building awareness on campus.
+            </li>
+            <li>
+              <strong>Recruit our members.</strong> Connect with students recognized among the very
+              top of their engineering class.
+            </li>
+          </ul>
+          <p>
+            Interested? <a href="mailto:tbp-ucsc@ucsc.edu?subject=TBP%20UCSC%20Partnership">Email us</a>{' '}
+            and we’ll take it from there.
           </p>
         </div>
       </section>
 
-      {/* Qualifications / how to join */}
+      {/* How to join */}
       <section className="section">
         <div className="container narrow">
-          <h2>Qualifications — how to join</h2>
+          <h2>How to join</h2>
           <p>
-            We invite students of exemplary character and academic achievement to join Tau Beta Pi
-            twice a year, including <strong>Juniors in the top eighth</strong> and{' '}
-            <strong>Seniors in the top fifth</strong> of the engineering class. Eligible students are
-            contacted directly with an invitation each initiation cycle.
+            We invite new members twice a year — <strong>juniors in the top eighth</strong> and{' '}
+            <strong>seniors in the top fifth</strong> of the engineering class. If you’re eligible,
+            we’ll reach out to you directly with an invitation.
           </p>
-          <div className="join-steps">
-            <div className="join-step">
-              <span className="step-num">1</span>
-              <p>Meet the rank and character requirements as a junior or senior engineer.</p>
-            </div>
-            <div className="join-step">
-              <span className="step-num">2</span>
-              <p>Receive your invitation from the chapter during the fall or spring cycle.</p>
-            </div>
-            <div className="join-step">
-              <span className="step-num">3</span>
-              <p>Complete initiation and join a lifelong community of engineers.</p>
-            </div>
-          </div>
+          <ol className="steps">
+            <li>Meet the rank and character requirements as a junior or senior engineer.</li>
+            <li>Receive your invitation from the chapter during the fall or spring cycle.</li>
+            <li>Complete initiation and join a community of engineers that lasts past graduation.</li>
+          </ol>
         </div>
       </section>
 
       {/* Current officers */}
       <section className="section section-alt">
         <div className="container">
-          <h2 className="center">Board of Officers</h2>
-          <p className="center muted">{currentYear}</p>
-          <div className="officer-grid">
+          <h2>Officers</h2>
+          <p className="muted">{currentYear}</p>
+          <ul className="roster">
             {officers.map((o) => (
-              <OfficerCard key={o.role} o={o} />
+              <OfficerRow key={o.role} o={o} />
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -146,15 +147,13 @@ export default function About() {
       </section>
 
       {/* Contact */}
-      <section className="cta">
-        <div className="container cta-inner">
-          <div>
-            <h2>Questions about joining?</h2>
-            <p>Reach out to the chapter and we’ll point you to the right officer.</p>
-          </div>
-          <a className="btn btn-primary" href="mailto:tbp-ucsc@ucsc.edu">
-            Contact the chapter
-          </a>
+      <section className="section section-alt">
+        <div className="container narrow">
+          <h2>Questions about joining?</h2>
+          <p>
+            Reach out any time and we’ll point you to the right officer —{' '}
+            <a href="mailto:tbp-ucsc@ucsc.edu">tbp-ucsc@ucsc.edu</a>.
+          </p>
         </div>
       </section>
     </>

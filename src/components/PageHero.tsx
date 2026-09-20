@@ -1,17 +1,15 @@
 interface PageHeroProps {
-  eyebrow?: string
   title: string
   subtitle?: string
 }
 
-// Compact banner used at the top of interior pages.
-export default function PageHero({ eyebrow, title, subtitle }: PageHeroProps) {
+// Plain, light page header used at the top of interior pages.
+export default function PageHero({ title, subtitle }: PageHeroProps) {
   return (
-    <section className="page-hero">
+    <section className="page-head">
       <div className="container">
-        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
-        {subtitle && <p className="page-hero-sub">{subtitle}</p>}
+        {subtitle && <p className="page-head-sub">{subtitle}</p>}
       </div>
     </section>
   )

@@ -8,15 +8,17 @@ export default function Media() {
   return (
     <>
       <PageHero
-        eyebrow="Media"
-        title="Photos & video archive"
-        subtitle="Moments from our talks, workshops, socials, and outreach events."
+        title="Media"
+        subtitle="Photos and video from our talks, workshops, socials, and outreach."
       />
 
       {/* Photo gallery */}
       <section className="section">
         <div className="container">
-          <h2 className="center">Photo gallery</h2>
+          <h2>Photo gallery</h2>
+          <p className="muted">
+            We’re still gathering photos from our events — real pictures will go here soon.
+          </p>
           <GalleryGrid items={galleryItems} />
         </div>
       </section>
@@ -24,7 +26,7 @@ export default function Media() {
       {/* Video archive */}
       <section className="section section-alt">
         <div className="container">
-          <h2 className="center">Video archive</h2>
+          <h2>Video archive</h2>
           <div className="video-grid">
             {videoArchive.map((v) => (
               <div key={v.title} className="video-card">

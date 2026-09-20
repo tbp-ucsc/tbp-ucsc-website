@@ -7,48 +7,44 @@ export default function Events() {
   return (
     <>
       <PageHero
-        eyebrow="Events"
-        title="What's happening this quarter"
-        subtitle="A live calendar of current events, plus the programming we run all year."
+        title="Events"
+        subtitle="Our live calendar, plus the programming we run through the year."
       />
 
       {/* Current events — live Google Calendar */}
       <section className="section">
-        <div className="container">
-          <h2 className="center">Current events</h2>
-          <p className="center narrow-block muted">
-            Our chapter calendar updates automatically as we add events. Add it to your own Google
-            Calendar to stay in the loop.
+        <div className="container narrow">
+          <h2>Current events</h2>
+          <p>
+            Here’s what’s coming up. The calendar updates as we add events — add it to your own
+            Google Calendar to stay in the loop.
           </p>
           <div className="calendar-embed">
-            <iframe
-              title="TBP UCSC chapter calendar"
-              src={googleCalendarEmbedUrl}
-              loading="lazy"
-            />
+            <iframe title="TBP UCSC chapter calendar" src={googleCalendarEmbedUrl} loading="lazy" />
           </div>
         </div>
       </section>
 
       {/* Regular events */}
       <section className="section section-alt">
-        <div className="container">
-          <h2 className="center">Regular events</h2>
-          <p className="center narrow-block muted">
-            Programming we offer almost every quarter, plus NEST project dates announced each term.
+        <div className="container narrow">
+          <h2>What we run each quarter</h2>
+          <p>
+            A few things you can count on most quarters, plus our NEST outreach dates (announced each
+            term):
           </p>
-          <div className="event-grid">
+          <ul className="event-list">
             {regularEvents.map((e) => (
-              <article key={e.title} className="event-card">
+              <li key={e.title}>
                 <span className={`event-tag tag-${e.category.replace(/\s+/g, '-').toLowerCase()}`}>
                   {e.category}
                 </span>
                 <h3>{e.title}</h3>
                 <p>{e.description}</p>
                 <p className="event-cadence">{e.cadence}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
     </>

@@ -9,6 +9,20 @@
       content="Tau Beta Pi Engineering Honor Society — CA Alpha Delta Chapter at UC Santa Cruz. The nation's second-oldest honor society, recognizing exemplary engineers at the Baskin School of Engineering."
     />
     <title>Tau Beta Pi — CA Alpha Delta Chapter | UC Santa Cruz</title>
+    <script>
+      // Set the theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var t = localStorage.getItem('theme')
+          if (t !== 'light' && t !== 'dark') {
+            t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+          }
+          document.documentElement.setAttribute('data-theme', t)
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light')
+        }
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

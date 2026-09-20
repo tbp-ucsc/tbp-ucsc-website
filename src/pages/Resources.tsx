@@ -7,35 +7,26 @@ export default function Resources() {
   return (
     <>
       <PageHero
-        eyebrow="Resources"
-        title="Resources for members"
-        subtitle="Scholarships, career tools, and information gathered from the national Tau Beta Pi organization and UCSC."
+        title="Resources"
+        subtitle="Scholarships, career tools, and information from the national Tau Beta Pi organization and UCSC."
       />
 
       <section className="section">
-        <div className="container">
+        <div className="container narrow">
           {resourceSections.map((section) => (
-            <div key={section.heading} className="resource-block">
-              <div className="resource-heading">
-                <h2>{section.heading}</h2>
-                <p className="muted">{section.blurb}</p>
-              </div>
-              <div className="resource-grid">
+            <div key={section.heading} className="link-group">
+              <h2>{section.heading}</h2>
+              <p className="muted">{section.blurb}</p>
+              <ul className="link-list">
                 {section.links.map((link) => (
-                  <a
-                    key={link.label}
-                    className="resource-card"
-                    href={link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <h3>
+                  <li key={link.label}>
+                    <a href={link.href} target="_blank" rel="noreferrer">
                       {link.label} <span aria-hidden="true">↗</span>
-                    </h3>
+                    </a>
                     <p>{link.description}</p>
-                  </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
