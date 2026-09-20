@@ -1,5 +1,6 @@
 import PageHero from '../components/PageHero'
-import { regularEvents, googleCalendarEmbedUrl } from '../data/events'
+import UpcomingEvents from '../components/UpcomingEvents'
+import { regularEvents, upcomingEvents } from '../data/events'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Events() {
@@ -11,17 +12,15 @@ export default function Events() {
         subtitle="Our live calendar, plus the programming we run through the year."
       />
 
-      {/* Current events — live Google Calendar */}
+      {/* Upcoming events */}
       <section className="section">
         <div className="container narrow">
-          <h2>Current events</h2>
+          <h2>Upcoming events</h2>
           <p>
-            Here’s what’s coming up. The calendar updates as we add events — add it to your own
-            Google Calendar to stay in the loop.
+            Here’s what’s coming up. Use “Add to Google Calendar” on any event to drop it into your
+            own calendar.
           </p>
-          <div className="calendar-embed">
-            <iframe title="TBP UCSC chapter calendar" src={googleCalendarEmbedUrl} loading="lazy" />
-          </div>
+          <UpcomingEvents events={upcomingEvents} />
         </div>
       </section>
 

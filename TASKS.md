@@ -25,10 +25,11 @@ right now those spots hold placeholders.
   and the President entry in `officers.ts`. Replace it everywhere with the real
   chapter email. *(Note: the "Partner with us" button just opens an email to this
   address with the subject "TBP UCSC Partnership" — it does not link to a page.)*
-- [ ] **Live events calendar.** `src/data/events.ts` → `googleCalendarEmbedUrl` is
-  currently a **US-Holidays placeholder calendar**. Make the chapter's Google
-  Calendar public, then paste its embed URL (Calendar settings → *Integrate
-  calendar* → *Public URL / Embed code*).
+- [ ] **Upcoming events.** `src/data/events.ts` → `upcomingEvents` currently holds
+  a few example events. Edit that list to add/change real events (date, time,
+  title, location, description). The Events page renders them automatically,
+  keeps them sorted, hides past ones, and adds an "Add to Google Calendar" link
+  to each — no external calendar setup needed.
 - [ ] **NEST dates.** `src/data/events.ts` → the NEST entry says "dates TBA".
   Update with real dates each quarter.
 
