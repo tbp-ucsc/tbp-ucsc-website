@@ -245,6 +245,84 @@ img {
   border-radius: 2px;
 }
 
+/* ---------- Home: plain, logo-led intro ---------- */
+.home-hero {
+  padding: clamp(2.25rem, 5vw, 3.75rem) 0;
+  border-bottom: 3px solid var(--gold);
+}
+.home-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  flex-wrap: wrap;
+}
+.home-logo {
+  width: min(220px, 44vw);
+  height: auto;
+  flex: none;
+}
+.home-hero-text {
+  flex: 1 1 320px;
+}
+.home-hero-text h1 {
+  margin-bottom: 0.2rem;
+}
+.home-tagline {
+  color: var(--muted);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+.home-lead {
+  font-size: 1.08rem;
+}
+
+/* Plain fact + benefit lists (replaces stat/benefit cards on Home) */
+.facts {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.25rem;
+  display: grid;
+  gap: 0.5rem;
+}
+.facts li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.facts li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+.facts strong {
+  color: var(--blue-900);
+}
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 1rem;
+}
+.member-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.member-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.member-list strong {
+  color: var(--blue-900);
+}
+
 /* ---------- Hero ---------- */
 .hero {
   background: radial-gradient(1200px 500px at 80% -10%, #0a5ba3 0%, transparent 60%),

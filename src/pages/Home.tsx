@@ -1,82 +1,72 @@
 import { Link } from 'react-router-dom'
-import GalleryGrid from '../components/GalleryGrid'
 import { nationalStats, benefits } from '../data/stats'
-import { galleryItems } from '../data/gallery'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Home() {
   useDocumentTitle(null)
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        <div className="container hero-inner">
-          <div className="hero-copy">
-            <p className="eyebrow">CA Alpha Delta Chapter · Est. March 8, 2008</p>
-            <h1>
-              Tau Beta Pi at <span className="accent">UC Santa Cruz</span>
-            </h1>
-            <p className="lead">
-              The nation’s second-oldest honor society — and the only one representing the entire
-              engineering profession. We recognize exemplary students at the Baskin School of
-              Engineering and foster a spirit of integrity, scholarship, and service.
+      {/* Intro — logo + plain welcome */}
+      <section className="home-hero">
+        <div className="container home-hero-inner">
+          <img
+            className="home-logo"
+            src={`${import.meta.env.BASE_URL}logo.webp`}
+            alt="Tau Beta Pi, CA Alpha Delta chapter seal — the Bent and Sammy the Slug"
+          />
+          <div className="home-hero-text">
+            <h1>Tau Beta Pi at UC Santa Cruz</h1>
+            <p className="home-tagline">
+              California Alpha Delta Chapter · Baskin School of Engineering
             </p>
-            <div className="hero-actions">
-              <Link to="/about" className="btn btn-primary">
-                About &amp; How to Join
-              </Link>
-              <Link to="/events" className="btn btn-ghost">
-                Upcoming Events
-              </Link>
-            </div>
-          </div>
-          <div className="hero-emblem">
-            <img src={`${import.meta.env.BASE_URL}bent.svg`} alt="The Bent — emblem of Tau Beta Pi" />
-            <p>“The Bent”</p>
+            <p className="home-lead">
+              Welcome! We’re the UC Santa Cruz chapter of Tau Beta Pi, the national engineering
+              honor society. We recognize students from every engineering major at Baskin, and we
+              get together through the year for industry talks, workshops, tutoring, and STEM
+              outreach.
+            </p>
+            <p>
+              <Link to="/about">About us &amp; how to join →</Link>
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Intro / general info */}
+      {/* What is TBP */}
       <section className="section">
         <div className="container narrow">
-          <p className="eyebrow center">Welcome</p>
-          <h2 className="center">What is Tau Beta Pi?</h2>
+          <h2>What is Tau Beta Pi?</h2>
           <p>
-            Tau Beta Pi is the only engineering honor society representing individuals from every
-            engineering discipline. The Association was founded at Lehigh University in 1885, making
-            it the second-oldest honor society in the United States. It was established to mark those
-            who have conferred honor upon their Alma Mater by distinguished scholarship and exemplary
-            character as students in engineering, or by their attainments as alumni — and to foster a
-            spirit of liberal culture in engineering colleges.
+            Tau Beta Pi is the only engineering honor society that represents the whole profession —
+            every discipline, not just one. It was founded at Lehigh University in 1885, which makes
+            it the second-oldest honor society in the country. It exists to recognize engineers who
+            have earned it through strong scholarship and character, and to build a community that
+            lasts well past graduation.
           </p>
           <p>
-            We provide leadership and professional-development training for engineering students and
-            alumni members. Plus, lifelong alumni involvement cultivates a community of dedicated
-            high achievers.
+            Our chapter was installed on March 8, 2008. Today more than 654,000 people have been
+            initiated nationwide.
           </p>
         </div>
       </section>
 
-      {/* National stats */}
+      {/* Quick facts — plain, not stat cards */}
       <section className="section section-alt">
-        <div className="container">
-          <p className="eyebrow center">By the numbers</p>
-          <h2 className="center">A nationwide community</h2>
-          <div className="stats-grid">
+        <div className="container narrow">
+          <h2>Tau Beta Pi, nationwide</h2>
+          <ul className="facts">
             {nationalStats.map((s) => (
-              <div key={s.label} className="stat-card">
-                <span className="stat-value">{s.value}</span>
-                <span className="stat-label">{s.label}</span>
-              </div>
+              <li key={s.label}>
+                <strong>{s.value}</strong> — {s.label.toLowerCase()}
+              </li>
             ))}
-          </div>
-          <p className="center muted">
-            Tau Beta Pi spans 250 collegiate chapters across 16 districts nationwide. Explore the{' '}
+          </ul>
+          <p className="muted">
+            You can explore the{' '}
             <a href="https://www.tbp.org/districts.cfm" target="_blank" rel="noreferrer">
               district map
             </a>{' '}
-            or browse initiated members in{' '}
+            or look up initiated members in{' '}
             <a href="https://bents.tbp.org/" target="_blank" rel="noreferrer">
               The Bent database
             </a>
@@ -85,49 +75,31 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* What members get — plain list, not cards */}
       <section className="section">
-        <div className="container">
-          <p className="eyebrow center">Membership</p>
-          <h2 className="center">Benefits of joining TBP</h2>
-          <div className="benefit-grid">
+        <div className="container narrow">
+          <h2>What members get</h2>
+          <ul className="member-list">
             {benefits.map((b) => (
-              <div key={b.title} className="benefit-card">
-                <h3>{b.title}</h3>
-                <p>{b.description}</p>
-              </div>
+              <li key={b.title}>
+                <strong>{b.title}.</strong> {b.description}
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Gallery strip */}
+      {/* Joining — plain closing, no colored CTA band */}
       <section className="section section-alt">
-        <div className="container">
-          <p className="eyebrow center">Life in the chapter</p>
-          <h2 className="center">Event gallery</h2>
-          <GalleryGrid items={galleryItems.slice(0, 4)} />
-          <p className="center">
-            <Link to="/media" className="btn btn-ghost">
-              See more in Media →
-            </Link>
+        <div className="container narrow">
+          <h2>Think you might qualify?</h2>
+          <p>
+            We invite new members twice a year — juniors in the top eighth and seniors in the top
+            fifth of the engineering class. If that might be you, we’d love to have you. Head to{' '}
+            <Link to="/about">About &amp; how to join</Link> for the details, or{' '}
+            <a href="mailto:tbp-ucsc@ucsc.edu">email us</a> with any questions.
           </p>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="cta">
-        <div className="container cta-inner">
-          <div>
-            <h2>Think you qualify?</h2>
-            <p>
-              We invite students of exemplary character and academic achievement twice a year —
-              Juniors in the top eighth and Seniors in the top fifth of the engineering class.
-            </p>
-          </div>
-          <Link to="/about" className="btn btn-primary">
-            Learn how to join
-          </Link>
+          <p className="muted">Photos from our events will be posted on the Media page soon.</p>
         </div>
       </section>
     </>
