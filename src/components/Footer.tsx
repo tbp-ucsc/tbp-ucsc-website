@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="" className="footer-mark" />
+          <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="" className="footer-mark" />
           <div>
             <strong>Tau Beta Pi — CA Alpha Delta Chapter</strong>
             <p>Baskin School of Engineering, University of California, Santa Cruz</p>

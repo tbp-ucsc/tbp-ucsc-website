@@ -11,7 +11,7 @@ export default function Home() {
         <div className="container home-hero-inner">
           <img
             className="home-logo"
-            src={`${import.meta.env.BASE_URL}logo.webp`}
+            src={`${import.meta.env.BASE_URL}logo-mark.png`}
             alt="Tau Beta Pi, CA Alpha Delta chapter seal — the Bent and Sammy the Slug"
           />
           <div className="home-hero-text">

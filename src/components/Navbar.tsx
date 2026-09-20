@@ -17,7 +17,7 @@ export default function Navbar() {
     <header className="site-header">
       <div className="nav-inner">
         <NavLink to="/" className="brand" onClick={() => setOpen(false)}>
-          <img src={`${import.meta.env.BASE_URL}logo.webp`} alt="" className="brand-mark" />
+          <img src={`${import.meta.env.BASE_URL}logo-mark.png`} alt="" className="brand-mark" />
           <span className="brand-text">
             <strong>Tau Beta Pi</strong>
             <span className="brand-sub">CA Alpha Delta&nbsp;·&nbsp;UC Santa Cruz</span>

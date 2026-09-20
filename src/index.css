@@ -187,6 +187,7 @@ button:focus-visible,
   width: 42px;
   height: 42px;
   border-radius: 8px;
+  object-fit: contain;
 }
 .brand-text {
   display: flex;
@@ -641,6 +642,7 @@ button:focus-visible,
   border-radius: 8px;
   background: #fff;
   padding: 3px;
+  object-fit: contain;
 }
 .footer-brand strong {
   color: #fff;
