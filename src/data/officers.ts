@@ -1,23 +1,23 @@
-// Current officer board. Edit this list each year — the Officers section on the
-// About page renders directly from it. `photo` is optional; when omitted a
-// monogram avatar is shown automatically.
+// Current officer board. Edit this list each year. The Officers section on the
+// About page renders directly from it. `major`, `email` and `photo` are optional;
+// a gray silhouette is shown when there is no photo.
 export interface Officer {
   name: string
   role: string
   major?: string
   email?: string
-  photo?: string
+  photo?: string // e.g. 'images/jane-doe.jpg' (put the file in public/images)
 }
 
 export const currentYear = '2026–2027'
 
 export const officers: Officer[] = [
-  { name: 'TBD', role: 'President', major: 'Computer Engineering', email: 'tbp-ucsc@ucsc.edu' },
-  { name: 'TBD', role: 'Vice President', major: 'Electrical Engineering' },
-  { name: 'TBD', role: 'Treasurer', major: 'Computer Science' },
-  { name: 'TBD', role: 'Secretary', major: 'Robotics Engineering' },
-  { name: 'TBD', role: 'Events Coordinator', major: 'Biomolecular Engineering' },
-  { name: 'TBD', role: 'Outreach & Industry Chair', major: 'Technology & Information Management' },
+  { name: 'TBD', role: 'President' },
+  { name: 'TBD', role: 'Vice President' },
+  { name: 'TBD', role: 'Treasurer' },
+  { name: 'TBD', role: 'Secretary' },
+  { name: 'TBD', role: 'Events Coordinator' },
+  { name: 'TBD', role: 'Outreach & Industry Chair' },
 ]
 
 // Past boards, most recent first. Add a new entry each spring.

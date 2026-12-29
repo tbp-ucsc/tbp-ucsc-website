@@ -1,7 +1,7 @@
 // Curated links pulled from the Tau Beta Pi National website (tbp.org) and UCSC.
 // Every href below was verified to resolve (HTTP 200) as of Aug 2026 — update
 // them if the national site reorganizes. Grouped into sections so the Resources
-// page can render tidy cards.
+// page can render them as lists.
 export interface ResourceLink {
   label: string
   href: string
@@ -17,7 +17,7 @@ export interface ResourceSection {
 export const resourceSections: ResourceSection[] = [
   {
     heading: 'Scholarships, Awards & Financial Support',
-    blurb: 'As members, we can tap into national funding at every stage of our engineering studies — here’s what to apply for.',
+    blurb: 'National funding our members can apply for.',
     links: [
       {
         label: 'Scholarships',
@@ -38,12 +38,12 @@ export const resourceSections: ResourceSection[] = [
   },
   {
     heading: 'Career & Professional Development',
-    blurb: 'The tools we point our members to for the job hunt, exam prep, and everyday member perks.',
+    blurb: 'Job hunting, exam prep, and member discounts.',
     links: [
       {
         label: 'Engineering Futures',
         href: 'https://www.tbp.org/engineering-futures.cfm',
-        description: 'Free professional-skills sessions we encourage members to take — people management, teamwork, and communication.',
+        description: 'Free professional-skills sessions on people management, teamwork, and communication.',
       },
       {
         label: 'Career Assistance',
@@ -53,7 +53,7 @@ export const resourceSections: ResourceSection[] = [
       {
         label: 'Member Benefits & Discounts',
         href: 'https://www.tbp.org/member-benefits.cfm',
-        description: 'Perks we enjoy as members — discounts on computers, FE/PE prep, travel, hotels, and even home mortgages.',
+        description: 'Discounts on computers, FE/PE prep, travel, hotels, and even home mortgages.',
       },
     ],
   },
@@ -69,7 +69,7 @@ export const resourceSections: ResourceSection[] = [
       {
         label: 'The Bent (magazine)',
         href: 'https://www.tbp.org/bent.cfm',
-        description: 'TBP’s flagship magazine — chapter news and features from across the country, including ours.',
+        description: 'Tau Beta Pi’s magazine, with chapter news and features from across the country.',
       },
       {
         label: 'Collegiate Chapters',
@@ -77,15 +77,15 @@ export const resourceSections: ResourceSection[] = [
         description: 'Meet the other 249 chapters we’re part of nationwide.',
       },
       {
-        label: 'NEST — STEM Outreach',
+        label: 'NEST',
         href: 'https://tbpnest.wixsite.com/home',
-        description: 'The national New Experiences in STEM Teaching program behind the outreach we run for local students.',
+        description: 'Tau Beta Pi’s engineering competition, where members design solutions that benefit people.',
       },
     ],
   },
   {
     heading: 'UC Santa Cruz',
-    blurb: 'Home resources for engineering students here at Baskin.',
+    blurb: 'For engineering students here at Baskin.',
     links: [
       {
         label: 'Baskin School of Engineering',

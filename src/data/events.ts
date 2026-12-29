@@ -17,64 +17,39 @@ export interface UpcomingEvent {
 }
 
 export const upcomingEvents: UpcomingEvent[] = [
-  {
-    date: '2026-10-08',
-    time: '6:00–7:00 PM',
-    title: 'Fall General Meeting',
-    location: 'Baskin Engineering 152',
-    description: 'Kick off the quarter, meet the officers, and hear what we have planned.',
-  },
-  {
-    date: '2026-10-22',
-    time: '5:30–6:30 PM',
-    title: 'Industry Talk: Careers in Engineering',
-    location: 'Engineering 2, Room 180',
-    description: 'A guest engineer shares their career path, current projects, and hiring advice.',
-  },
-  {
-    date: '2026-11-05',
-    time: '5:00–6:30 PM',
-    title: 'Résumé & Interview Workshop',
-    location: 'Baskin Engineering 169',
-    description: 'Bring a draft résumé and practice technical-interview questions with peers.',
-  },
+  // Example (copy this, remove the slashes, and edit):
+  // {
+  //   date: '2027-01-20',
+  //   time: '6:00-7:00 PM',
+  //   title: 'General Meeting',
+  //   location: 'Room name',
+  //   description: 'One or two sentences about the event.',
+  // },
 ]
 
-// Regular events the chapter runs most quarters, plus NEST project dates.
+// The kinds of events the chapter runs, listed under the calendar.
 export interface RegularEvent {
   title: string
-  category: 'Industry Talk' | 'Workshop' | 'NEST' | 'Social'
   description: string
-  cadence: string
 }
 
 export const regularEvents: RegularEvent[] = [
   {
     title: 'Industry Talks',
-    category: 'Industry Talk',
     description:
-      'Engineers and recruiters from partner companies share their career paths, current projects, and hiring advice with Baskin students.',
-    cadence: 'Most quarters',
+      'Engineers and recruiters visit campus to talk about their careers, their projects, and hiring.',
   },
   {
     title: 'Professional Development Workshops',
-    category: 'Workshop',
-    description:
-      'Hands-on sessions on résumé building, technical interviewing, FE/PE exam prep, and graduate-school applications.',
-    cadence: 'Most quarters',
+    description: 'Sessions on things like resumes, interviews, and applying to graduate school.',
   },
   {
-    title: 'NEST Project',
-    category: 'NEST',
+    title: 'NEST',
     description:
-      'The chapter’s New Experiences in STEM Teaching outreach — members mentor and run engineering activities for local students. Dates announced each quarter.',
-    cadence: 'Quarterly — dates TBA',
+      'NEST is a Tau Beta Pi engineering competition where members design solutions to challenges that benefit people. Dates will be posted here when they are set.',
   },
   {
-    title: 'Alumni & Inter-Chapter Socials',
-    category: 'Social',
-    description:
-      'Mixers with TBP alumni and neighboring California chapters to grow the engineering community beyond UCSC.',
-    cadence: 'Once or twice a year',
+    title: 'Alumni Socials',
+    description: 'Get-togethers with Tau Beta Pi alumni and members from other universities.',
   },
 ]

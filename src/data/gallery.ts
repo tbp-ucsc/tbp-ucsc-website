@@ -1,31 +1,25 @@
-// Event photos and video archives for the Media page and the Home gallery strip.
-// Drop image files into /public/images and reference them as
-// "images/your-file.jpg". Until real photos are added, entries with no `src`
-// render as labeled placeholders so the layout is easy to preview.
+// Photos and videos for the Media page, newest first.
+// To add a photo: put the file in public/images, then add an entry below.
+//   caption: the text shown under the photo
+//   alt:     a short description of the photo for screen readers
 export interface GalleryItem {
+  src: string
   caption: string
-  src?: string
+  alt: string
 }
 
 export const galleryItems: GalleryItem[] = [
-  { caption: 'Fall initiation ceremony' },
-  { caption: 'Industry talk — guest speaker' },
-  { caption: 'Résumé & interview workshop' },
-  { caption: 'NEST outreach event' },
-  { caption: 'Alumni social' },
-  { caption: 'General member meeting' },
-  { caption: 'FE exam prep session' },
-  { caption: 'End-of-year banquet' },
+  {
+    src: 'images/initiation.jpg',
+    caption: 'Our most recent initiation',
+    alt: 'About thirty chapter members in business attire standing on the steps outside Baskin Engineering, with redwoods behind them',
+  },
 ]
 
+// The Video section only appears once there is at least one video here.
 export interface VideoItem {
   title: string
-  // YouTube/Vimeo embed URL, e.g. "https://www.youtube.com/embed/VIDEO_ID"
-  embedUrl?: string
-  note?: string
+  embedUrl: string // e.g. 'https://www.youtube.com/embed/VIDEO_ID'
 }
 
-export const videoArchive: VideoItem[] = [
-  { title: 'Chapter highlight reel', note: 'Video archive coming soon.' },
-  { title: 'Industry talk recording', note: 'Video archive coming soon.' },
-]
+export const videoArchive: VideoItem[] = []

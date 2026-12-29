@@ -11,11 +11,11 @@ Built with **React + TypeScript + Vite** and deployed to **GitHub Pages**.
 
 | Page | What's on it |
 | --- | --- |
-| **Home** | What TBP is, national stats, membership benefits, event gallery, join CTA |
-| **About & Partnerships** | About the UCSC chapter, Industry Connects partnerships, how to join (qualifications), current officer board, past officers, contact |
-| **Events** | Live Google Calendar of current events + recurring programming (industry talks, workshops, NEST, socials) |
+| **Home** | Group photo, short intro, national numbers, upcoming events box, contact |
+| **About & Partnerships** | About the chapter, Industry Connects, FAQ and how to join, current and past officers |
+| **Events** | Upcoming events (from `events.ts`) and the kinds of events we run |
 | **Resources** | Curated links from the national TBP org and UCSC (scholarships, fellowships, career tools) |
-| **Media** | Event photo gallery and video archive |
+| **Media** | Event photos, and videos once there are any |
 
 ## Local development
 
@@ -32,9 +32,10 @@ Most content lives in typed data files under `src/data/` so you don't have to
 touch the components:
 
 - `officers.ts` — current board + past officers (update each year)
-- `events.ts` — recurring events **and the Google Calendar embed URL**
+- `contact.ts` — chapter email and Instagram link
+- `events.ts` — upcoming events (past ones hide themselves) and recurring events
 - `resources.ts` — resource links grouped into sections
-- `stats.ts` — national statistics and membership benefits
+- `stats.ts` — national statistics
 - `gallery.ts` — event photos (drop files in `public/images/`) and video embeds
 
 ## Deployment

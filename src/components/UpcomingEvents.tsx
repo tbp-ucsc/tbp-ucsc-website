@@ -6,8 +6,6 @@ function parseLocalDate(d: string): Date {
   return new Date(y, m - 1, day)
 }
 
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
 // Build a "add to Google Calendar" link (all-day on the event date).
 function googleCalendarLink(e: UpcomingEvent): string {
   const start = e.date.replace(/-/g, '')
@@ -27,7 +25,14 @@ function googleCalendarLink(e: UpcomingEvent): string {
   return `https://calendar.google.com/calendar/render?${params.toString()}`
 }
 
-export default function UpcomingEvents({ events }: { events: UpcomingEvent[] }) {
+// `compact` drops descriptions and calendar links, for the box on the Home page.
+export default function UpcomingEvents({
+  events,
+  compact = false,
+}: {
+  events: UpcomingEvent[]
+  compact?: boolean
+}) {
   // Keep events from today onward, soonest first.
   const today = new Date()
   today.setHours(0, 0, 0, 0)
@@ -36,38 +41,35 @@ export default function UpcomingEvents({ events }: { events: UpcomingEvent[] }) 
     .sort((a, b) => parseLocalDate(a.date).getTime() - parseLocalDate(b.date).getTime())
 
   if (upcoming.length === 0) {
-    return (
-      <p className="muted empty-events">
-        No upcoming events are scheduled right now — check back soon!
-      </p>
-    )
+    return <p>There are no upcoming events at this time. Please check back later!</p>
   }
 
   return (
     <ul className="upcoming">
-      {upcoming.map((e, i) => {
-        const d = parseLocalDate(e.date)
-        return (
-          <li key={i}>
-            <span className="date-badge" aria-hidden="true">
-              <span className="m">{MONTHS[d.getMonth()]}</span>
-              <span className="d">{d.getDate()}</span>
-            </span>
-            <div className="event-body">
-              <p className="event-title">{e.title}</p>
-              <p className="event-meta">
-                {d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
-                {e.time && <> · {e.time}</>}
-                {e.location && <> · {e.location}</>}
-              </p>
+      {upcoming.map((e) => (
+        <li key={e.date + e.title}>
+          <strong>{e.title}</strong>
+          <br />
+          {parseLocalDate(e.date).toLocaleDateString('en-US', {
+            weekday: 'long',
+            month: 'long',
+            day: 'numeric',
+          })}
+          {e.time && <>, {e.time}</>}
+          {e.location && (
+            <>
+              <br />
+              {e.location}
+            </>
+          )}
+          {!compact && (
+            <>
               {e.description && <p>{e.description}</p>}
-              <a href={googleCalendarLink(e)} target="_blank" rel="noreferrer" className="add-cal">
-                Add to Google Calendar →
-              </a>
-            </div>
-          </li>
-        )
-      })}
+              <a href={googleCalendarLink(e)}>Add to Google Calendar</a>
+            </>
+          )}
+        </li>
+      ))}
     </ul>
   )
 }

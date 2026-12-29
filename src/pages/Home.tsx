@@ -1,107 +1,78 @@
 import { Link } from 'react-router-dom'
-import { nationalStats, benefits } from '../data/stats'
+import UpcomingEvents from '../components/UpcomingEvents'
+import { CHAPTER_EMAIL, INSTAGRAM_URL } from '../data/contact'
+import { upcomingEvents } from '../data/events'
+import { nationalStats } from '../data/stats'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Home() {
   useDocumentTitle(null)
   return (
     <>
-      {/* Intro — logo + plain welcome */}
-      <section className="home-hero">
-        <div className="container home-hero-inner">
-          <img
-            className="home-logo"
-            src={`${import.meta.env.BASE_URL}logo-mark.png`}
-            alt="Tau Beta Pi, CA Alpha Delta chapter seal — the Bent and Sammy the Slug"
-          />
-          <div className="home-hero-text">
-            <h1>Tau Beta Pi at UC Santa Cruz</h1>
-            <p className="home-tagline">
-              California Alpha Delta Chapter · Baskin School of Engineering
-            </p>
-            <p className="home-lead">
-              Welcome! We’re the UC Santa Cruz chapter of Tau Beta Pi, the national engineering
-              honor society. We recognize students from every engineering major at Baskin, and we
-              get together through the year for industry talks, workshops, tutoring, and STEM
-              outreach.
-            </p>
-            <p>
-              <Link to="/about">About us &amp; how to join →</Link>
-            </p>
-          </div>
-        </div>
-      </section>
+      <div className="banner">
+        <img
+          src={`${import.meta.env.BASE_URL}images/initiation-banner.jpg`}
+          width={1830}
+          height={850}
+          alt="Chapter members on the steps outside Baskin Engineering at our most recent initiation"
+        />
+      </div>
 
-      {/* What is TBP */}
-      <section className="section">
-        <div className="container narrow">
+      <div className="container page home-columns">
+        <div>
+          <h1>Tau Beta Pi, California Alpha Delta Chapter</h1>
+          <p>
+            Welcome to the UC Santa Cruz chapter of Tau Beta Pi, the engineering honor society. We
+            recognize students from every engineering major at the Baskin School of Engineering, and
+            during the year we host industry talks, workshops, and socials.
+          </p>
+          <p>
+            Twice a year we invite juniors in the top eighth and seniors in the top fifth of the
+            engineering class to join. See <Link to="/about">About &amp; Partnerships</Link> for how
+            it works.
+          </p>
+
           <h2>What is Tau Beta Pi?</h2>
           <p>
-            Tau Beta Pi is the only engineering honor society that represents the whole profession —
-            every discipline, not just one. It was founded at Lehigh University in 1885, which makes
-            it the second-oldest honor society in the country. It exists to recognize engineers who
-            have earned it through strong scholarship and character, and to build a community that
-            lasts well past graduation.
+            Tau Beta Pi was founded at Lehigh University in 1885 and is the second-oldest honor
+            society in the country. It recognizes students from all engineering disciplines for their
+            scholarship and character. Our chapter was installed on March 8, 2008.
           </p>
-          <p>
-            Our chapter was installed on March 8, 2008. Today more than 654,000 people have been
-            initiated nationwide.
-          </p>
-        </div>
-      </section>
 
-      {/* Quick facts — plain, not stat cards */}
-      <section className="section section-alt">
-        <div className="container narrow">
-          <h2>Tau Beta Pi, nationwide</h2>
-          <ul className="facts">
+          <h2>Tau Beta Pi Nationwide</h2>
+          <ul>
             {nationalStats.map((s) => (
               <li key={s.label}>
-                <strong>{s.value}</strong> — {s.label.toLowerCase()}
+                {s.value} {s.label}
               </li>
             ))}
           </ul>
-          <p className="muted">
-            You can explore the{' '}
-            <a href="https://www.tbp.org/districts.cfm" target="_blank" rel="noreferrer">
-              district map
-            </a>{' '}
-            or look up initiated members in{' '}
-            <a href="https://bents.tbp.org/" target="_blank" rel="noreferrer">
-              The Bent database
-            </a>
-            .
-          </p>
-        </div>
-      </section>
-
-      {/* What members get — plain list, not cards */}
-      <section className="section">
-        <div className="container narrow">
-          <h2>What members get</h2>
-          <ul className="member-list">
-            {benefits.map((b) => (
-              <li key={b.title}>
-                <strong>{b.title}.</strong> {b.description}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Joining — plain closing, no colored CTA band */}
-      <section className="section section-alt">
-        <div className="container narrow">
-          <h2>Think you might qualify?</h2>
           <p>
-            We invite new members twice a year — juniors in the top eighth and seniors in the top
-            fifth of the engineering class. If that might be you, we’d love to have you. Head to{' '}
-            <Link to="/about">About &amp; how to join</Link> for the details, or{' '}
-            <a href="mailto:tbp-ucsc@ucsc.edu">email us</a> with any questions.
+            See the <a href="https://www.tbp.org/districts.cfm">district map</a>, or{' '}
+            <a href="https://bents.tbp.org/">a map of Bent monuments</a> on campuses around the
+            country.
           </p>
-          <p className="muted">Photos from our events will be posted on the Media page soon.</p>
         </div>
-      </section>
+
+        <aside>
+          <section className="box">
+            <h2>Upcoming Events</h2>
+            <UpcomingEvents events={upcomingEvents} compact />
+            <p>
+              <Link to="/events">All events</Link>
+            </p>
+          </section>
+          <section className="box">
+            <h2>Contact Us</h2>
+            <p>
+              <a href={`mailto:${CHAPTER_EMAIL}`}>{CHAPTER_EMAIL}</a>
+              <br />
+              <a href={INSTAGRAM_URL}>@taubetapi.ucsc on Instagram</a>
+            </p>
+            <p>Members can email us for an invite to our Discord server.</p>
+          </section>
+        </aside>
+      </div>
     </>
   )
 }
