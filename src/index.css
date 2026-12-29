@@ -157,18 +157,19 @@ img {
 }
 
 /* Lists */
-.upcoming {
-  list-style: none;
-  padding: 0;
-}
-.upcoming li {
-  margin-bottom: 1rem;
-}
-.upcoming p {
-  margin: 0.2rem 0;
-}
 .link-list li {
   margin-bottom: 0.4rem;
+}
+
+/* Events calendar */
+.calendar {
+  display: block;
+  width: 100%;
+  height: 600px;
+  border: 1px solid var(--line);
+}
+.calendar-agenda {
+  display: none;
 }
 
 /* Officers */
@@ -234,6 +235,13 @@ img {
 }
 
 @media (max-width: 720px) {
+  .calendar-month {
+    display: none;
+  }
+  .calendar-agenda {
+    display: block;
+    height: 450px;
+  }
   .home-columns {
     grid-template-columns: 1fr;
     gap: 0;

@@ -1,5 +1,5 @@
-import UpcomingEvents from '../components/UpcomingEvents'
-import { regularEvents, upcomingEvents } from '../data/events'
+import ChapterCalendar from '../components/ChapterCalendar'
+import { regularEvents } from '../data/events'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 export default function Events() {
@@ -8,8 +8,8 @@ export default function Events() {
     <div className="container page">
       <h1>Events</h1>
 
-      <h2>Upcoming Events</h2>
-      <UpcomingEvents events={upcomingEvents} />
+      <h2>Calendar</h2>
+      <ChapterCalendar />
 
       <h2>What We Do</h2>
       {regularEvents.map((e) => (

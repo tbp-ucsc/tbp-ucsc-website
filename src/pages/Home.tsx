@@ -1,7 +1,5 @@
 import { Link } from 'react-router-dom'
-import UpcomingEvents from '../components/UpcomingEvents'
 import { CHAPTER_EMAIL, INSTAGRAM_URL } from '../data/contact'
-import { upcomingEvents } from '../data/events'
 import { nationalStats } from '../data/stats'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
@@ -56,10 +54,10 @@ export default function Home() {
 
         <aside>
           <section className="box">
-            <h2>Upcoming Events</h2>
-            <UpcomingEvents events={upcomingEvents} compact />
+            <h2>Events</h2>
             <p>
-              <Link to="/events">All events</Link>
+              Talks, workshops, and socials are posted on our{' '}
+              <Link to="/events">events calendar</Link>.
             </p>
           </section>
           <section className="box">

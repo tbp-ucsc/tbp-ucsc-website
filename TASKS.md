@@ -16,9 +16,9 @@ right now those spots hold placeholders.
 - [ ] **Officers.** `src/data/officers.ts`: everyone on the 2026–2027 and 2025–2026
   boards is `TBD`, and the role titles need confirming. For photos, put files in
   `public/images/` and set `photo`; a gray silhouette shows until then.
-- [ ] **Upcoming events.** `src/data/events.ts`: the list is empty. Copy the example
-  in the file. Past events hide themselves.
-- [ ] **NEST dates.** Add them to the same file when they are set.
+- [ ] **Events and NEST dates.** Add them in Google Calendar on the `tbp@ucsc.edu`
+  calendar; the Events page shows it live, with no code change. The calendar is
+  public, so keep officer-only meetings private or on a separate calendar.
 - [ ] **More photos.** `src/data/gallery.ts`: add one entry per photo, with a caption
   and a short `alt` description. When the Home banner photo is replaced, update its
   `alt` text in `src/pages/Home.tsx`.

@@ -11,9 +11,9 @@ Built with **React + TypeScript + Vite** and deployed to **GitHub Pages**.
 
 | Page | What's on it |
 | --- | --- |
-| **Home** | Group photo, short intro, national numbers, upcoming events box, contact |
+| **Home** | Group photo, short intro, national numbers, events link, contact |
 | **About & Partnerships** | About the chapter, Industry Connects, FAQ and how to join, current and past officers |
-| **Events** | Upcoming events (from `events.ts`) and the kinds of events we run |
+| **Events** | The chapter's public Google Calendar (`tbp@ucsc.edu`) and the kinds of events we run |
 | **Resources** | Curated links from the national TBP org and UCSC (scholarships, fellowships, career tools) |
 | **Media** | Event photos, and videos once there are any |
 
@@ -33,7 +33,7 @@ touch the components:
 
 - `officers.ts` — current board + past officers (update each year)
 - `contact.ts` — chapter email and Instagram link
-- `events.ts` — upcoming events (past ones hide themselves) and recurring events
+- `events.ts` — descriptions of the kinds of events we run (dates are in Google Calendar)
 - `resources.ts` — resource links grouped into sections
 - `stats.ts` — national statistics
 - `gallery.ts` — event photos (drop files in `public/images/`) and video embeds
